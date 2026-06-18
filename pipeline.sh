@@ -44,3 +44,8 @@ oat generate_forces megan_sim_onGPU_input last_conf.dat -f designed_pairs.txt
 
 # Use bond_analysis to create the JSON output file that can be used to visualize occupancy in oxView
 oat bond_analysis megan_sim_onGPU_input megan_sim_trajectory.dat designed_pairs.txt -o hbond_results.json
+
+# Copy files to a subdirectory for easy sharing later
+mkdir share
+
+cp bonds.png hbond_results.json kit_RBD.dat kit_RBD.top last_conf.dat megan_sim_bonds.dat megan_sim_h_bonds.png ./share
