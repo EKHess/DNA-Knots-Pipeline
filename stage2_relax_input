@@ -1,0 +1,53 @@
+# From oxDNA docs on stage 2 relaxation (https://lorenzo-rovigatti.github.io/oxDNA/relaxation.html)
+sim_type = MD
+
+dt = 0.002 # reduce this value to increase numerical stability
+thermostat = bussi
+bussi_tau = 1000
+newtonian_steps = 53 # use 1 if you want the thermostat to act every step:
+				   # may be useful for very stressed configurations
+
+steps = 1e6 # the number of steps required may be 1 or 2 orders of magnitude
+            # larger than this figure, depending on the particular structure
+
+max_backbone_force = 5
+max_backbone_force_far = 10
+
+# set this to true to use a force-file (as given by some of the tacoxDNA/oxview tools)
+#external_forces = false
+#external_forces_file = YOURFILE.force
+
+# Similar to Megan's input file (tweaked to enable GPU usage)
+
+backend = CUDA
+backend_precision = mixed
+# if no CUDA_device is specified, then oxDNA will try to
+# find a suitable device to run on.
+#CUDA_device = 3
+CUDA_list = verlet
+CUDA_sort_every = 0
+debug = 1
+interaction_type = DNA2
+use_average_seq = false
+seq_dep_file = /home/erichess/Documents/UCalgary/mythos/oxDNA/oxDNA2_sequence_dependent_parameters.txt
+
+T = 25C
+verlet_skin = 0.2
+salt_concentration = 0.1
+
+topology = kit_RBD.top
+conf_file = stage1_relax.conf
+lastconf_file = stage2_relax.conf
+trajectory_file = stage2_relax_trajectory.dat
+log_file = stage2_relax_log.txt
+refresh_vel = 1
+no_stdout_energy = 0
+restart_step_counter = 1
+energy_file = stage2_relax_energy.dat
+print_conf_interval = 1e4
+print_energy_every = 1e4
+time_scale = linear
+
+# Added because of: ERROR: A cell contains more than _max_n_per_cell (60) particles:
+cells_auto_optimisation = false
+max_density_multiplier = 10

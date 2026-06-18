@@ -1,0 +1,43 @@
+# From oxDNA docs for stage 1 relaxation (https://lorenzo-rovigatti.github.io/oxDNA/relaxation.html)
+sim_type = MC
+ensemble = NVT
+
+# these 2 options can be changed to improve performance, but it is usually not necessary
+delta_translation = 0.1
+delta_rotation = 0.1
+
+steps = 1000 # you will very rarely need more than this number of steps
+
+max_backbone_force = 5
+max_backbone_force_far = 10
+
+# set this to true to use a force-file (as given by some of the tacoxDNA/oxview tools)
+external_forces = false
+external_forces_file = YOURFILE.force
+
+# From Megan's input file
+
+backend = CPU
+debug = 1
+thermostat = john
+interaction_type = DNA2
+use_average_seq = false
+seq_dep_file = /home/erichess/Documents/UCalgary/mythos/oxDNA/oxDNA2_sequence_dependent_parameters.txt
+
+T = 25C
+dt = 0.005
+verlet_skin = 0.2
+salt_concentration = 0.1
+
+topology = kit_RBD.top
+conf_file = kit_RBD.dat
+lastconf_file = stage1_relax.conf
+log_file = stage1_relax_log.txt
+trajectory_file = stage1_relax_trajectory.dat
+refresh_vel = 1
+no_stdout_energy = 0
+restart_step_counter = 1
+energy_file = stage1_relax_energy.dat
+print_conf_interval = 100
+print_energy_every = 100
+time_scale = linear
