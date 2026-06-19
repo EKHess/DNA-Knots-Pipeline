@@ -49,3 +49,9 @@ oat bond_analysis megan_sim_onGPU_input megan_sim_trajectory.dat designed_pairs.
 mkdir share
 
 cp bonds.png hbond_results.json kit_RBD.dat kit_RBD.top last_conf.dat megan_sim_bonds.dat megan_sim_h_bonds.png ./share
+
+echo ""
+echo "Bond Analysis COMPLETE"
+
+echo ""
+echo "Pipeline finished"
